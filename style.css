@@ -318,9 +318,8 @@ nav a:hover::after {
     transform: translateY(-2px);
 }
 
-/* Innovación Section - MEJORADO */
-.innovacion {
-    padding: 5rem 0;
+ .innovacion {
+    padding: 3rem 1rem;
     position: relative;
     color: var(--white);
 }
@@ -339,68 +338,89 @@ nav a:hover::after {
     z-index: 0;
 }
 
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
 .innovacion-content {
     position: relative;
     z-index: 1;
     backdrop-filter: blur(10px);
     border: 2px solid rgba(255, 255, 255, 0.3);
     border-radius: 10px;
-    padding: 40px;
-    display: grid; /* Texto ocupa 2 partes, imagen 1 parte */
-    gap: 3rem;
-    align-items: center;
-    color: var(--white); /* Texto blanco para mejor contraste */
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.innovacion-text {
-    text-align: center;
+    padding: 2rem;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    color: black;
+    align-items: center;
+    text-align: center;
+}
+
+.innovacion-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    color: var(--white);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 .innovacion-text h2 {
-    font-size: 2.5rem;
-    margin-bottom: 0; /* Eliminamos el margin-bottom ya que usamos gap */
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 0;
 }
 
 .innovacion-text p {
-    font-size: 1.1rem;
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
     line-height: 1.7;
 }
 
-.innovacion-text .btn-primary {
-    margin-left: 400px;
-    align-self: flex-start;
-    margin-top: 1rem;
+.btn-primary {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
     background: var(--accent);
-    color: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
     border: 2px solid var(--accent);
     transition: all 0.3s ease;
+    align-self: center;
+    margin-top: 0.5rem;
 }
 
-.innovacion-text .btn-primary:hover {
+.btn-primary:hover {
     background: transparent;
     color: var(--accent);
     transform: translateY(-3px);
 }
 
-.innovacion-img {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* Media Queries para diferentes tamaños de pantalla */
+@media (min-width: 768px) {
+    .innovacion {
+        padding: 5rem 2rem;
+    }
+    
+    .innovacion-content {
+        padding: 3rem;
+        text-align: left;
+    }
+    
+    .innovacion-text {
+        text-align: left;
+        align-items: flex-start;
+    }
+    
+    .btn-primary {
+        align-self: flex-start;
+    }
 }
 
-.placeholder-img {
-    height: 250px;
-    width: 100%;
-    border-radius: 10px;
-    background-size: cover;
-    background-position: center;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+@media (min-width: 1024px) {
+    .innovacion-content {
+        padding: 4rem;
+    }
 }
 
 /* Testimonios */
